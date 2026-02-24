@@ -1,0 +1,21 @@
+{
+  "name": "thm/main-hero",
+  "title": "Main Hero",
+  "category": "thm-blocks",
+  "icon": "screenoptions",
+  "apiVersion": 3,
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "block-render-template.php"
+  },
+  "supports": {
+    "align": [
+      "full"
+    ],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  }
+}

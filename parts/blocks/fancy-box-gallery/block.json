@@ -1,0 +1,17 @@
+{
+  "name": "thm/fancy-box-gallery",
+  "title": "Fancy Box Gallery",
+  "category": "thm-blocks",
+  "icon": "screenoptions",
+  "apiVersion": 3,
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "block-render-template.php"
+  },
+  "supports": {
+    "align": [
+      "full"
+    ],
+    "anchor": true
+  }
+}
