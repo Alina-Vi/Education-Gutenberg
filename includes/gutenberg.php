@@ -76,7 +76,41 @@ if ( ! file_exists( 'thm_return_block_settings' ) ) {
 					)
 				)
 			),
-			// Add your blocks here
+            'main-specialize' => [
+                'css' => [
+                    'path'   => '/dist/css/blocks/main-specialize.css',
+                    'deps'   => [],
+                    'inline' => false
+                ],
+            ],
+            'main-work' => [
+                'css' => [
+                    'path'   => '/dist/css/blocks/main-work.css',
+                    'deps'   => [],
+                    'inline' => false
+                ],
+            ],
+            'main-cta' => [
+                'css' => [
+                    'path'   => '/dist/css/blocks/main-cta.css',
+                    'deps'   => [],
+                    'inline' => false
+                ],
+            ],
+            'main-cards' => [
+                'css' => [
+                    'path'   => '/dist/css/blocks/main-cards.css',
+                    'deps'   => [],
+                    'inline' => false
+                ],
+            ],
+            'main-plans' => [
+                'css' => [
+                    'path'   => '/dist/css/blocks/main-plans.css',
+                    'deps'   => [],
+                    'inline' => false
+                ],
+            ],
 		];
 	}
 }

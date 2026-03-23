@@ -1,10 +1,15 @@
 import Swiper from 'swiper';
-import {Navigation} from 'swiper/modules';
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 
-let swiper = new Swiper('.hero-slider__list', {
-    modules: [Navigation],
-    navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
+const swiper = new Swiper('.hero-slider__list', {
+    modules: [Navigation, Pagination, Autoplay],
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+    autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
     },
 });

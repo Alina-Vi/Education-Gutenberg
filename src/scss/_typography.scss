@@ -33,20 +33,21 @@ ol {
 }
 
 .btn {
-    font-size: 14px;
-    font-family: $body-font;
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    background-color: $black;
+    padding: 13px 20px;
+    border: 2px solid $secondary;
+    border-radius: 30px;
+    display: inline-block;
+    transition: all .5s !important;
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-decoration: none;
     color: $white;
-    border-radius: 16px;
-    padding: 10px 20px;
-
+    text-transform: none;
     &:hover,
     &:focus {
-        background-color: $white;
-        border-bottom: 1px solid $black;
+        background-color: $secondary;
         color: $black;
     }
 
@@ -60,5 +61,6 @@ img {
 }
 
 a {
+    text-decoration: none !important;
     @include transition();
 }

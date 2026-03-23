@@ -51,6 +51,23 @@ if ( ! function_exists( 'thm_enqueue_resources' ) ) {
         if ( is_404() ) {
             wp_enqueue_style( 'thm-404-style', get_template_directory_uri() . '/dist/css/pages/404.css', array(), THM_VERSION, 'screen' );
         }
+
+        if ( is_tax('work_category') ) {
+            wp_enqueue_style( 'thm-archive-style', get_template_directory_uri() . '/dist/css/pages/category.css', array(), THM_VERSION, 'screen' );
+        }
+
+        if ( is_singular('work') ) {
+            wp_enqueue_style( 'thm-single-work-style', get_template_directory_uri() . '/dist/css/pages/single-page.css', array(), THM_VERSION, 'screen' );
+        }
+
+
+        if ( is_singular('page') ) {
+            wp_enqueue_style( 'thm-work-page-style', get_template_directory_uri() . '/dist/css/pages/work-page.css', array(), THM_VERSION, 'screen' );
+        }
+
+        if ( is_page_template('tablet-page.php') ) {
+            wp_enqueue_style( 'thm-tables-style', get_template_directory_uri() . '/dist/css/pages/tablet-page.css', array(), THM_VERSION, 'screen' );
+        }
         /* Scripts */
         wp_enqueue_script( 'thm-lazy-load', get_template_directory_uri() . '/dist/js/thm-lazy-load.min.js', array(), THM_VERSION, array(
 			'in_footer' => true,
@@ -61,6 +78,13 @@ if ( ! function_exists( 'thm_enqueue_resources' ) ) {
             'in_footer' => true,
             'strategy'  => 'defer'
         ) );
+
+        /*FancyBox*/
+        wp_enqueue_script('thm-fancybox-init', get_template_directory_uri() . '/dist/js/blocks/fancy-box-gallery.min.js', array('thm-fancybox'), THM_VERSION, array(
+            'in_footer' => true,
+            'strategy'  => 'defer'
+                )
+        );
         
         /*Localize*/
         wp_localize_script( 'thm-header-script', 'thmLocalize', array(
@@ -73,6 +97,7 @@ if ( ! function_exists( 'thm_enqueue_resources' ) ) {
             'in_footer' => true,
             'strategy'  => 'defer'
         ) );
+
 
         wp_register_script( 'thm-aos', get_template_directory_uri() . '/dist/js/libs/aos.min.js', array(), THM_VERSION, array(
             'in_footer' => true,
@@ -157,8 +182,8 @@ if ( ! function_exists( 'thm_preload_fonts' ) ) {
 
 	function thm_preload_fonts() {
 		?>
-		<link rel="preload" href="<?php echo get_template_directory_uri(); ?>/src/fonts/lato/Lato-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-		<link rel="preload" href="<?php echo get_template_directory_uri(); ?>/src/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="<?php echo get_template_directory_uri(); ?>/src/fonts/inter/Inter18pt-Black.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" href="<?php echo get_template_directory_uri(); ?>/src/fonts/abeezee/ABeeZee-Italic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 		<?php
 	}
 

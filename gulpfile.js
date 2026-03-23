@@ -11,8 +11,8 @@ const postcss = require('gulp-postcss');
 const pxtorem = require('postcss-pxtorem');
 const fs = require('fs');
 
-const themeName = 'theme',
-      host      = 'http://localhost.local';
+const themeName = 'Education-Gutenberg',
+      host      = 'http://gutenberg.local/';
 var   mode      = 'production';
 
 function browserSync(done) {

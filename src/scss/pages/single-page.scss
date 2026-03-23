@@ -1,0 +1,101 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+@use "sass:math";
+
+
+.single-work {
+  background-color: $black;
+  .work-single{
+    color: $white;
+    padding-bottom: 68px;
+    margin-bottom: 69px;
+    border-bottom: 1px solid $white;
+    &__header{
+      margin-bottom: 59px;
+      @include media-breakpoint-down(lg){
+        margin-bottom: 30px;
+      }
+    }
+    &__featured{
+      display: grid;
+      padding-bottom: 78px;
+    }
+    &__title{
+      font-family: $heading-font;
+      font-weight: 400;
+      font-style: Italic;
+      font-size: 75px;
+      line-height: 100%;
+      letter-spacing: 0;
+      margin-bottom: 23px;
+      @include media-breakpoint-down(lg){
+        font-size: 34px;
+      }
+    }
+    &__category{
+      background-color: $secondary;
+      padding: 14px 34px;
+      border-radius: 25px;
+      display: inline-block;
+      a{
+        font-weight: 900;
+        font-size: 22px;
+        line-height: 100%;
+        letter-spacing: 0;
+        color: $black;
+        text-decoration: none;
+      }
+    }
+    &__content p{
+      font-weight: 900;
+      font-size: 20px;
+      line-height: normal;
+      letter-spacing: 0;
+      padding-bottom: 77px;
+      font-family: $heading-font;
+    }
+    &__gallery{
+      display: flex;
+      gap: 15px;
+      @include media-breakpoint-down(lg){
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      @include media-breakpoint-down(md){
+        grid-template-columns: 1fr;
+      }
+      &-item{
+        @include media-breakpoint-down(lg){
+          width: 100%;
+        }
+      }
+      &-item img{
+        height: 100%;
+        max-width: 306px;
+        width: 100%;
+        @include media-breakpoint-down(lg){
+          max-width: 100%;
+        }
+      }
+    }
+    &__back {
+      display: flex;
+      max-width: 1295px;
+      width: 100%;
+      margin: 0 auto;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 70px;
+        a{
+        font-weight: 900;
+        font-size: 21.88px;
+        line-height: 100%;
+        letter-spacing: 0;
+        color: $white;
+          &:hover{
+            color: $secondary;
+          }
+      }
+    }
+  }
+}

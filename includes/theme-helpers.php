@@ -146,3 +146,8 @@ if ( ! function_exists( 'thm_display_gform' ) ) {
         echo do_shortcode( '[gravityform id="' . $form_id . '" ajax="' . ( (string) $ajax ) . '" title="' . $title . '" description="' . $description . '"' . $shortcode_args . ']' );
     }
 }
+
+add_action('admin_menu', function () {
+    remove_menu_page('edit.php');
+    remove_menu_page('edit-comments.php');
+});

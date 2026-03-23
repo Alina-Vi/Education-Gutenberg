@@ -1,0 +1,77 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+@use "sass:math";
+@use "../blocks/main-plans";
+
+.works-page{
+  background-color: $black;
+  &__pagination {
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .page-numbers {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid $white;
+      color: $white;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .current,
+    .page-numbers:hover {
+      background: $secondary;
+      color: $black;
+    }
+  }
+  &__card{
+    height: 100%;
+  }
+  &__card__img{
+    height: 491px;
+    max-width: 700px;
+    width: 100%;
+    @include media-breakpoint-down(lg){
+      height: 100%;
+    }
+    img {
+      height: 100%;
+    }
+  }
+  &__card__title{
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: $white;
+    padding-top: 12px;
+    transition: all .5s;
+    &:hover{
+      color: $secondary;
+    }
+  }
+  &__grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 16px;
+    column-gap: 8px;
+    row-gap: 41px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    @include media-breakpoint-down(lg){
+      grid-template-columns: 1fr;
+      row-gap: 80px;
+    }
+  }
+  .block-plans{
+    padding-top: 164px;
+  }
+}

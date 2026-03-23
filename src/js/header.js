@@ -1,51 +1,57 @@
-jQuery(document).ready(function($){
-    //Header burger menu
-    $('.js-nav-toggle').on('click', function() {
+jQuery(document).ready(function ($) {
+    const $navToggle = $('.js-nav-toggle');
+    const $headerNavigation = $('.header__navigation');
+
+    $navToggle.on('click', function () {
         setHeaderMenuHeight();
-        let $currentElement = $(this)
+
+        const $currentElement = $(this);
 
         $currentElement.toggleClass('active');
         $currentElement.siblings('ul').slideToggle();
+        $headerNavigation.toggleClass('active');
         $('body, html').toggleClass('lock-scroll');
-    })
+    });
 
-    //Set header menu height on resize
-    $(window).on('resize', function() {
+    $(window).on('resize', function () {
         setHeaderMenuHeight();
 
-        let $navToggle =  $('.js-nav-toggle'),
-            $dropDownToggle = $('.menu-chevron');
-
         $navToggle.removeClass('active');
-        $dropDownToggle.removeClass('active');
-        $dropDownToggle.parents('li').find('.sub-menu').attr('style', '');
+        $headerNavigation.removeClass('active');
+        $('.menu-chevron').removeClass('active');
+        $('.sub-menu').attr('style', '');
         $navToggle.siblings('ul').attr('style', '');
-    })
+        $('body, html').removeClass('lock-scroll');
+    });
 
-    //Dropdown Menu {
-    $('.menu-chevron').on('click', function(e) {
+    $('.menu-chevron').on('click', function (e) {
         e.preventDefault();
 
-        let $currentElement = $(this),
-            $subMenu = $currentElement.parents('li').find('.sub-menu');
+        const $currentElement = $(this);
+        const $subMenu = $currentElement.closest('li').children('.sub-menu');
 
-        if ( $(window).width() < 992 ) {
+        if ($(window).width() < 992) {
             $currentElement.toggleClass('active');
             $subMenu.slideToggle();
         }
-    })
+    });
 
-    //Calculate menu height
     function setHeaderMenuHeight() {
-        let $menu = $('#menu-header')
+        const $menu = $('#menu-header');
 
-        if ( $(window).width() >= 992 ) {
-            $menu.css( { 'height': 'auto', 'top': '0' } );
+        if ($(window).width() >= 992) {
+            $menu.css({
+                height: 'auto',
+                top: '0'
+            });
         } else {
-            let headerSize = $('#header').innerHeight(),
-                menuSize = $(window).innerHeight() - headerSize;
+            const headerSize = $('#header').innerHeight();
+            const menuSize = $(window).innerHeight() - headerSize;
 
-            $menu.css( { 'height': menuSize + 'px', 'top': headerSize + 'px' } );
+            $menu.css({
+                height: menuSize + 'px',
+                top: headerSize + 'px'
+            });
         }
     }
 });

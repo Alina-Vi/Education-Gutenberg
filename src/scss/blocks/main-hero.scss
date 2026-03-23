@@ -2,8 +2,79 @@
 @use "../mixins" as *;
 @use "swiper/swiper" as *;
 @use "swiper/modules/navigation" as *;
+@use "swiper/modules/pagination" as *;
 
 .hero-slider {
-  padding: 20px 0;
-  background-color: $secondary;
+  font-family: $heading-font;
+  padding-bottom: 70px;
+  background: rgba(0, 0, 0, 1);
+
+  &__image-wrapper {
+    position: relative;
+    @include media-breakpoint-down(md){
+      height: 700px;
+    }
+    img{
+      height: 100%;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+                      180deg,
+                      rgba(255, 255, 255, 0.6) -0.03%,
+                      rgba(0, 0, 0, 0.6) 46.37%
+      );
+      pointer-events: none;
+    }
+  }
+  &__content{
+    position: absolute;
+    top: 30%;
+    left: 46%;
+    transform: translate(-40%, 0);
+    @include media-breakpoint-down(xl){
+      top: 100px;
+      left: 50%;
+      transform: translate(-50%, 0);
+    }
+    @include media-breakpoint-down(sm){
+      left: 0;
+      transform: translate(0, 0);
+    }
+  }
+  &__title{
+    font-weight: 900;
+    font-size: 110px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: $white;
+    max-width: 750px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    @include media-breakpoint-down(xl){
+      font-size: 50px;
+    }
+  }
+
+  .swiper-pagination{
+    display: flex;
+    justify-content: center;
+    bottom: 117px;
+    @include media-breakpoint-down(lg){
+      bottom: 50px;
+    }
+  }
+
+  .swiper-pagination-bullet{
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 1);
+  }
+
+  .swiper-pagination-bullet-active{
+    background: rgba(255, 255, 255, 1);
+  }
 }

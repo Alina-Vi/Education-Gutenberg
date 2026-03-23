@@ -17,6 +17,7 @@ body {
   min-height: 100vh;
   font-size: 16px;
   margin: 0;
+  font-family: $heading-font;
 
   &.admin-bar {
     min-height: calc(100vh - 32px);
@@ -31,10 +32,11 @@ body {
 
 h1,h2,h3,h4,h5,h5 {
   font-family: $heading-font;
+  margin: 0;
 }
 
 p,span,a,ul,ol {
-  font-family: $body-font;
+  margin: 0;
 }
 
 main {
@@ -51,7 +53,7 @@ footer {
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1328px;
   padding-left: 16px;
   padding-right: 16px;
   margin-left: auto;
